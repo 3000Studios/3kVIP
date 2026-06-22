@@ -37,11 +37,168 @@ button {
 .app-shell {
   position: relative;
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 18% 18%, rgba(255, 43, 214, 0.2), transparent 28%),
     radial-gradient(circle at 84% 24%, rgba(24, 245, 176, 0.19), transparent 30%),
     linear-gradient(140deg, #030506 0%, #071216 48%, #0b060e 100%);
+}
+
+.intro-sequence {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  border: 0;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at center, rgba(24, 245, 176, 0.22), transparent 28%),
+    linear-gradient(135deg, #030506, #130416);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  animation: intro-out 1800ms ease 900ms forwards;
+}
+
+.intro-mark {
+  display: grid;
+  width: 132px;
+  height: 132px;
+  place-items: center;
+  border: 1px solid rgba(90, 244, 255, 0.38);
+  color: var(--green);
+  font-size: 3.4rem;
+  font-weight: 950;
+  box-shadow:
+    0 0 40px rgba(24, 245, 176, 0.34),
+    inset 0 0 30px rgba(255, 43, 214, 0.14);
+  animation: intro-pulse 1200ms ease-in-out infinite alternate;
+}
+
+.intro-sequence small {
+  color: rgba(244, 255, 249, 0.68);
+}
+
+@keyframes intro-pulse {
+  from {
+    transform: scale(0.96) rotateX(0deg);
+  }
+  to {
+    transform: scale(1.03) rotateX(14deg);
+  }
+}
+
+@keyframes intro-out {
+  to {
+    opacity: 0.98;
+  }
+}
+
+.site-header {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  z-index: 12;
+  display: flex;
+  width: min(1180px, calc(100% - 24px));
+  align-items: center;
+  justify-content: space-between;
+  transform: translateX(-50%);
+  border: 1px solid rgba(116, 255, 224, 0.22);
+  background: rgba(3, 5, 6, 0.54);
+  padding: 10px;
+  backdrop-filter: blur(18px);
+}
+
+.brand-lockup,
+.nav-link,
+.menu-orb {
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 10px 0 0;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.brand-glyph,
+.menu-orb {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(90, 244, 255, 0.32);
+  background: rgba(24, 245, 176, 0.1);
+  box-shadow: 0 0 28px rgba(24, 245, 176, 0.18);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 10px;
+  color: rgba(244, 255, 249, 0.72);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 5px;
+  left: 10px;
+  height: 1px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.menu-orb {
+  display: none;
+  animation: menu-idle 1400ms ease-in-out infinite alternate;
+}
+
+.menu-orb.open {
+  color: var(--pink);
+}
+
+@keyframes menu-idle {
+  to {
+    box-shadow: 0 0 34px rgba(255, 43, 214, 0.26);
+  }
 }
 
 .app-shell::before {
@@ -104,7 +261,7 @@ button {
   width: min(1180px, calc(100% - 32px));
   min-height: 100vh;
   margin: 0 auto;
-  padding: 56px 0;
+  padding: 124px 0 86px;
 }
 
 .status-rail {
@@ -433,11 +590,119 @@ input:focus {
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.legal-page {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 128px 0 92px;
+}
+
+.legal-shell {
+  width: 100%;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(24, 245, 176, 0.08), transparent 28%),
+    linear-gradient(150deg, rgba(8, 18, 22, 0.82), rgba(3, 5, 6, 0.72));
+  padding: clamp(24px, 5vw, 54px);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.legal-label {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legal-summary {
+  max-width: 720px;
+  color: rgba(244, 255, 249, 0.76);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.legal-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.legal-list p {
+  margin: 0;
+  border-left: 2px solid rgba(24, 245, 176, 0.55);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 15px 17px;
+  color: rgba(244, 255, 249, 0.78);
+  line-height: 1.65;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: center;
+  border-top: 1px solid rgba(116, 255, 224, 0.16);
+  padding: 20px;
+  color: rgba(244, 255, 249, 0.58);
+  font-size: 0.82rem;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
 @media (max-width: 880px) {
+  .site-header {
+    align-items: center;
+  }
+
+  .site-nav {
+    position: fixed;
+    top: 72px;
+    right: 12px;
+    left: 12px;
+    display: none;
+    grid-template-columns: 1fr;
+    align-items: stretch;
+    border: 1px solid rgba(116, 255, 224, 0.24);
+    background:
+      radial-gradient(circle at 84% 12%, rgba(255, 43, 214, 0.18), transparent 32%),
+      rgba(3, 5, 6, 0.94);
+    padding: 12px;
+    backdrop-filter: blur(22px);
+  }
+
+  .site-nav.open {
+    display: grid;
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    min-height: 48px;
+  }
+
+  .menu-orb {
+    display: inline-grid;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     align-items: start;
-    padding-top: 98px;
+    padding-top: 122px;
   }
 
   .signal-grid {
@@ -453,6 +718,19 @@ input:focus {
 
   .status-rail {
     top: 12px;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 22vw, 7rem);
+  }
+
+  .site-header {
+    top: 10px;
+    width: min(100% - 16px, 1180px);
+  }
+
+  .brand-lockup {
+    font-size: 0.9rem;
   }
 
   .countdown-card {
